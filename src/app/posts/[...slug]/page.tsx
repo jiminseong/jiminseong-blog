@@ -69,6 +69,9 @@ export async function generateMetadata(props: Params): Promise<Metadata> {
   };
 }
 
+// 미리 만든 경로 외에는 404. 켜 두면 봇이 찌르는 임의 주소마다 ISR Write 가 쌓인다.
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   const posts = getAllPosts({ includeDrafts: true });
 
