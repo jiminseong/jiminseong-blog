@@ -102,7 +102,8 @@ function ContactLinks() {
 
 /* 누적 최초 다운로드(iOS). day = 2026.06.16 출시일로부터의 경과일.
    06.16~07.05 는 ASC 일별 리포트 합, 07.05~08.02 는 ASC 90일 집계(585),
-   08.02 이후는 ASC 주간 리포트 증분. */
+   08.02 이후는 ASC 주간 리포트 증분. 11.02 점은 9.12 누적(1,313)에 ASC 분석 리포트의
+   9.16~11.02 첫 다운로드(1,061)를 더한 하한값 — 9.13~9.15 는 리포트에 없어 빠졌다. */
 const DOWNLOAD_CURVE = [
   { day: 0, date: "6.16", total: 2 },
   { day: 6, date: "6.22", total: 113 },
@@ -115,21 +116,22 @@ const DOWNLOAD_CURVE = [
   { day: 75, date: "8.30", total: 1051 },
   { day: 82, date: "9.6", total: 1229 },
   { day: 88, date: "9.12", total: 1313 },
+  { day: 139, date: "11.2", total: 2374 },
 ];
 
-/* ASC 앱 분석 + Amplitude (2026.09.12 기준). */
+/* ASC 앱 분석 + Amplitude (2026.11.02 기준). 활성·세트는 10.01~11.02 구간. */
 const STORE_STATS = [
-  { value: "1,313", label: "누적 다운로드 · iOS" },
-  { value: "894", label: "30일 활성 사용자" },
-  { value: "6.6만", label: "기록된 운동 세트" },
-  { value: "90%", label: "해외 사용자 · 중국어 76%" },
+  { value: "2,370+", label: "누적 다운로드 · iOS" },
+  { value: "940", label: "10월 운동 기록자" },
+  { value: "8.8만", label: "10월 기록된 세트" },
+  { value: "48%", label: "중국어 · 한국어 40%" },
 ];
 
 function DownloadTrendChart() {
   const W = 640;
   const H = 170;
   const PAD = { top: 16, right: 42, bottom: 24, left: 40 };
-  const MAX = 1400;
+  const MAX = 2400;
   const SPAN = DOWNLOAD_CURVE[DOWNLOAD_CURVE.length - 1].day;
   const n = DOWNLOAD_CURVE.length;
   const x = (day: number) => PAD.left + (day * (W - PAD.left - PAD.right)) / SPAN;
@@ -139,16 +141,16 @@ function DownloadTrendChart() {
   ).join(" ");
   const area = `${line} L${x(SPAN).toFixed(1)},${y(0)} L${x(0).toFixed(1)},${y(0)} Z`;
   const last = DOWNLOAD_CURVE[n - 1];
-  const xTicks = [0, 19, 47, 75, SPAN];
+  const xTicks = [0, 47, 88, SPAN];
 
   return (
     <svg
       viewBox={`0 0 ${W} ${H}`}
       className="w-full h-auto"
       role="img"
-      aria-label="누적 다운로드 추이. 출시일 2에서 89일 만에 1,313까지 증가."
+      aria-label="누적 다운로드 추이. 출시 후 140일 만에 2,370 이상으로 증가."
     >
-      {[0, 350, 700, 1050, 1400].map((v) => (
+      {[0, 600, 1200, 1800, 2400].map((v) => (
         <g key={v}>
           <line
             x1={PAD.left}
@@ -199,7 +201,7 @@ function DownloadTrendChart() {
         textAnchor="end"
         className="fill-slate-700 dark:fill-slate-200 text-[11px] font-semibold"
       >
-        {last.total.toLocaleString()}
+        {last.total.toLocaleString()}+
       </text>
       {xTicks.map((day) => {
         const point = DOWNLOAD_CURVE.find((d) => d.day === day);
@@ -326,27 +328,59 @@ type Product = {
 
 const PRODUCTS: Product[] = [
   {
+    name: "LOG ABS",
+    tagline: "복근 운동·식단 체크 앱 · 구독 모델 · 심사 제출",
+    rows: [
+      {
+        label: "방식",
+        content: (
+          <>
+            하루 <b>8~16분</b> 30일 프로그램, 무료 14일 뒤 멤버십. 불편한 부위(허리·목·어깨)를
+            고르면 동작을 바꿔 준다. 코칭 음성을 TTS로 직접 제작.
+          </>
+        ),
+      },
+      {
+        label: "배경",
+        content:
+          "측정(폰 센서) 앱 BURN으로 시작해 실기기에서 불편함을 확인하고 10/18에 방향을 바꿨다. 60일 카운트다운 숏폼 콘텐츠와 함께 운영.",
+      },
+    ],
+  },
+  {
+    name: "LOG JUMP",
+    tagline: "점프 측정 앱 · 경기스포츠산업 공모전 출품",
+    rows: [
+      {
+        label: "기술",
+        content:
+          "Expo 하이브리드 — 화면은 WebView, 가속도 100Hz 센서·음성·CSV 공유만 네이티브로 구현.",
+      },
+    ],
+  },
+  {
     name: "공일",
-    tagline: "대학생 공모전 정보 플랫폼 · 운영 중",
+    tagline: "대학생 공모전 정보 플랫폼 · 2026.09 종료",
     rows: [
       {
         label: "자동화",
         content: (
           <>
             주 <b>1회</b> Claude 에이전트가 공모전을 크롤링·검수해 PR로 제안하고, 사람이 확인 후
-            반영. 공모전별 AI 심사 분석 콘텐츠도 자동 생성(멤버 일 <b>10회</b> 무료 열람).
+            반영. 공모전별 AI 심사 분석 콘텐츠 자동 생성.
           </>
         ),
       },
       {
-        label: "기술",
-        content: "Next.js 16 · React 19 · Supabase(Edge Function) · Vercel · llms.txt/RSS",
+        label: "종료 판단",
+        content:
+          "30일 방문 409, 재방문 3%, 인스타 유입 누적 4. 크롤·승인 루프가 매일 관심을 먹는 구조라 데이터를 백업하고 접었다.",
       },
     ],
   },
   {
     name: "도파민프리",
-    tagline: "습관 끊기 라이브 타이머 앱 · 출시 준비",
+    tagline: "습관 끊기 라이브 타이머 앱 · 출시 후 잠시 쉼",
     rows: [
       {
         label: "자동화",
@@ -363,8 +397,8 @@ const PRODUCTS: Product[] = [
     ],
   },
   {
-    name: "손쉬운 투두",
-    tagline: "AIM 모노레포에서 분리한 두 번째 앱 · 출시 준비",
+    name: "Easy Todo",
+    tagline: "AIM 모노레포에서 분리한 두 번째 앱 · 직접 쓰며 운영",
     rows: [
       {
         label: "자동화",
@@ -419,13 +453,13 @@ export default function Portfolio() {
 
           {/* 2. 대표 프로덕트 */}
           <section className="mb-20">
-            <SectionTitle caption="프로젝트 AIM에서 분리">LOG</SectionTitle>
+            <SectionTitle caption="프로젝트 AIM에서 분리 · LOG Studio">LOG</SectionTitle>
             <p className="mb-2">
               헬스 운동일지 앱 &lsquo;LOG&rsquo;. App Store와 Google Play에 출시해 운영 중이며,
               기획·디자인·개발·운영을 혼자 담당한다.
             </p>
             <p className="mb-6 text-sm text-slate-500 dark:text-slate-400">
-              현재 <b>1.7.0</b> · 양대 스토어 운영 중 · <b>92개</b> 운동 카탈로그 · <b>8개</b> 부위 ·
+              현재 <b>2.2.1</b> · 양대 스토어 운영 중 · <b>92개</b> 운동 카탈로그 · <b>8개</b> 부위 ·
               <b>10개</b> 언어 지원
             </p>
             <div className="grid gap-4">
@@ -458,7 +492,7 @@ export default function Portfolio() {
               <Card>
                 <h3 className="font-semibold mb-1 text-[15px]">분리 출시 후 지표</h3>
                 <p className="text-sm text-slate-500 dark:text-slate-400 mb-4">
-                  App Store Connect 앱 분석 · Amplitude · 2026.06.16 출시 후 <b>89일</b>
+                  App Store Connect 앱 분석 · Amplitude · 2026.06.16 출시 후 <b>140일</b>(2026.11.02 기준)
                 </p>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
                   {STORE_STATS.map((stat) => (
@@ -474,11 +508,12 @@ export default function Portfolio() {
                 <DownloadTrendChart />
                 <p className="mt-3 text-sm leading-relaxed">
                   통합 앱 AIM의 누적 다운로드는 <b>4</b>였다. 그 결과를 보고 앱을 쪼개 새로
-                  출시한 것이 지금의 LOG다. 마케팅 비용 <b>0원</b>으로 출시 <b>20일</b>에{" "}
-                  <b>191</b>, <b>89일</b>에 <b>1,313</b>. 유입은 전부 App Store 검색이고 소셜
-                  계정과 광고 집행은 아직 <b>0</b>이다. 획득 엔진이 스토어 검색이라는 것이
-                  확인된 뒤 로케일별 키워드를 넓혔고, 그 결과 사용자 <b>90%</b>가 해외다.
-                  중국어가 <b>76%</b>, 영어 <b>11%</b>, 한국어 <b>10%</b>다.
+                  출시한 것이 지금의 LOG다. 유입은 App Store 검색이 전부였고, 마케팅 비용{" "}
+                  <b>0원</b>으로 출시 <b>20일</b>에 <b>191</b>, <b>89일</b>에 <b>1,313</b>, 140일
+                  현재 <b>2,370+</b>. 로케일별 키워드를 넓힌 뒤 앱을 연 사람의 <b>48%</b>가
+                  중국어 사용자다. 10월 중순 관악구 지원사업으로 메타 광고(<b>10만 원</b>)를 처음
+                  집행했고, 한국어 사용자가 <b>40%</b>까지 늘었다. 광고로 온 사람을 가를 설치 경로
+                  기록이 없어 효과는 한국 다운로드 증가와 신규 D+7로 추정한다.
                 </p>
               </Card>
               <Card>
@@ -497,10 +532,17 @@ export default function Portfolio() {
                     업로드, 심사 제출까지 스크립트 한 줄로 처리.
                   </li>
                   <li>
-                    Amplitude로 익명 이벤트 <b>52종</b>을 수집하되 중량·횟수 같은 기록 값은
+                    Amplitude로 익명 이벤트 <b>68종</b>을 수집하되 중량·횟수 같은 기록 값은
                     전송하지 않는다. 운동 <b>5일</b>을 채운 사용자에게 PMF 설문을 띄워 유료화
-                    가능성을 먼저 재고, <b>83명</b>의 응답 중 <b>57%</b>가 &ldquo;없어지면 많이
+                    가능성을 먼저 재고, <b>144명</b>의 응답 중 <b>61%</b>가 &ldquo;없어지면 많이
                     아쉽다&rdquo;를 골랐다.
+                  </li>
+                  <li>
+                    홈 화면 위젯을 첫 유료 상품으로 열어(<b>3,000원</b> → 11월부터 <b>5,000원</b>)
+                    10월 한 달 구매 약 <b>8건</b>. 구매 퍼널을 계측해 마감 효과가 없다는 것을
+                    확인했고, 이 상품만으로 월 매출 목표에 닿지 못한다고 판단해 리텐션을 먼저
+                    올리는 쪽으로 방향을 바꿨다. 마지막 운동 뒤 2·4·6·9·13일에 가는 서버 없는 로컬
+                    리텐션 알림(2.0.0)이 그 첫 단계다.
                   </li>
                 </ul>
               </Card>

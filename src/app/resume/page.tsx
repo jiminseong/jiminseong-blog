@@ -6,7 +6,7 @@ import { SOCIAL_LINKS } from "@/lib/constants";
 
 export const metadata: Metadata = {
   title: "지민성 | Resume",
-  description: "지민성 이력서. 프론트엔드·프로덕트. LOG(구 손쉬운 운동기록) App Store·Google Play 출시·운영 중.",
+  description: "지민성 이력서. 프론트엔드·프로덕트. LOG(구 손쉬운 운동기록) App Store·Google Play 출시·운영 중, LOG Studio 대표.",
   openGraph: {
     title: "지민성 | Resume",
     description: "지민성 이력서. 프론트엔드·프로덕트. LOG(구 손쉬운 운동기록) App Store·Google Play 출시·운영 중.",
@@ -99,6 +99,16 @@ export default function Resume() {
 
           <Section title="경력">
             <Entry
+              title="LOG Studio — 대표 (개인사업자)"
+              period="2026.08 – 현재"
+              sub="앱 제품 스튜디오 · 1인 · 기획·디자인·개발·운영·콘텐츠"
+            >
+              <li>
+                LOG(운동일지) 운영과 LOG ABS(복근 앱) 출시 준비. 월 매출 목표를 먼저 세우고 매주
+                지표로 다음 작업을 거른다. 공일은 지표(재방문 3%)를 보고 접었다.
+              </li>
+            </Entry>
+            <Entry
               title="휴머너 — 프론트엔드 개발 인턴"
               period="2025.08 – 2026.01"
               sub="AI 포토부스 키오스크 스타트업"
@@ -122,33 +132,45 @@ export default function Resume() {
           <Section title="프로젝트">
             <Entry
               title="LOG"
-              period="운영 중"
+              period="2026.06 – 운영 중"
               sub="헬스 운동일지 앱 · App Store·Google Play 출시 · 기획·디자인·개발·운영 1인"
             >
               <li>
                 AIM이라는 슈퍼앱 가설로 시작해 개밥먹기로 반증(누적 다운로드 <b>4</b>)을
                 발견하고, 모노레포 기반 <b>2개</b> 앱으로 분리하는 피벗을 거쳐 LOG 출시.
-                마케팅 비용 <b>0원</b>, 출시 <b>89일</b>에 App Store 누적 다운로드{" "}
-                <b>1,313</b>, 30일 활성 사용자 <b>894명</b>, 기록된 운동 세트 <b>6.6만</b>.
+                마케팅 비용 <b>0원</b>으로 출시 <b>140일</b>에 App Store 누적 다운로드{" "}
+                <b>2,370+</b>, 10월 운동 기록자 <b>940명</b>, 10월 기록된 세트 <b>8.8만</b>.
               </li>
               <li>
-                유입이 전부 스토어 검색인 것을 확인하고 로케일별 키워드를 넓혀 사용자{" "}
-                <b>90%</b>가 해외다(중국어 <b>76%</b>). <b>92개</b> 운동 카탈로그,{" "}
-                <b>10개</b> 언어 지원. 현재 <b>1.7.0</b>, 양대 스토어 운영 중.
+                유입이 전부 스토어 검색인 것을 확인하고 로케일별 키워드를 넓혀 앱을 연 사람의{" "}
+                <b>48%</b>가 중국어 사용자. 관악구 지원사업으로 첫 메타 광고(<b>10만 원</b>)를
+                집행해 한국어 사용자 <b>40%</b>. <b>92개</b> 운동 카탈로그, <b>10개</b> 언어
+                지원. 현재 <b>2.2.1</b>, 양대 스토어 운영 중.
               </li>
               <li>
                 운동 <b>5일</b>을 채운 사용자에게 PMF 설문을 띄워 유료화 가능성을 먼저 검증.
-                응답 <b>83명</b> 중 <b>57%</b>가 &ldquo;없어지면 많이 아쉽다&rdquo;를 골랐다.
+                응답 <b>144명</b> 중 <b>61%</b>가 &ldquo;없어지면 많이 아쉽다&rdquo;를 골랐다.
+                홈 화면 위젯을 첫 유료 상품으로 열고 구매 퍼널을 계측해, 유료 전환보다 리텐션이
+                먼저라는 판단으로 로컬 리텐션 알림을 도입.
               </li>
               <li>
                 Expo(React Native)·TypeScript·SQLite 로컬 퍼스트. iOS Live Activity 위젯을
-                Swift 네이티브 모듈로 구현. App Store Connect API로 출시 자동화.
+                Swift 네이티브 모듈로 구현. App Store Connect·Google Play API로 출시 자동화.
               </li>
             </Entry>
-            <Entry title="공일" sub="대학생 공모전 정보 플랫폼 · 운영 중">
+            <Entry title="LOG ABS" period="2026.10" sub="복근 운동·식단 체크 앱 · 구독 · 심사 제출">
               <li>
-                Next.js·Supabase·Vercel. 주 <b>1회</b> Claude 에이전트 크롤링·검수 파이프라인으로
-                콘텐츠 갱신.
+                측정 기능을 가진 BURN으로 시작해 실기기 사용 뒤 피벗. 하루 <b>8~16분</b> 30일
+                프로그램 + 무료 14일 뒤 멤버십, 불편한 부위 대체 동작.
+              </li>
+            </Entry>
+            <Entry title="LOG JUMP" period="2026.10" sub="점프 측정 앱 · 경기스포츠산업 공모전 출품">
+              <li>Expo 하이브리드. 화면은 WebView, 가속도 센서·음성·CSV 공유만 네이티브.</li>
+            </Entry>
+            <Entry title="공일" period="2026.04 – 2026.09" sub="대학생 공모전 정보 플랫폼 · 종료">
+              <li>
+                Next.js·Supabase·Vercel. 주 <b>1회</b> Claude 에이전트 크롤링·검수 파이프라인.
+                30일 방문 409·재방문 3%로 서비스를 종료하고 데이터를 백업.
               </li>
             </Entry>
             <Entry title="우이미 (wooimi.com)" sub="경기 볼런톤 수상작 · 팀장 · 서비스 운영">
@@ -209,6 +231,7 @@ export default function Resume() {
           <Section title="교육·활동">
             <Entry title="2025 Daangn Builder's Camp 수료" sub="LocalPing 기획·개발" />
             <Entry title="Claude Code 입문 강의·집필" sub="유리프트" />
+            <Entry title="관악드림온 마케팅 지원사업 선정" period="2026.09" sub="서울 관악구" />
           </Section>
 
           <Section title="스킬">
